@@ -1,4 +1,4 @@
-# Ketxu's Tools - Multi-Search Engine & OSINT Suite (v9.0 — C# Edition)
+# Ketxu's Tools - Kiểm tra lộ CCCD, SĐT và Multi-Search Engine (v9.0 — C# Edition)
 
 Công cụ desktop OSINT & tìm kiếm đa nền tảng viết bằng **C# WPF (.NET Framework 4.8)**, đóng gói gọn trong **1 file `.exe` duy nhất (~1–1.5 MB)** bằng `Costura.Fody`, chạy tức thì trên Windows 10/11 không cần cài đặt thêm môi trường.
 
