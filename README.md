@@ -6,6 +6,7 @@ Kết hợp hai chế độ: **Quét tự động thu thập kết quả về b�
 
 > **Tác giả:** `@Kỹ sư Méo`
 
+<img width="1380" height="920" alt="image" src="https://github.com/user-attachments/assets/48651bbc-e81b-471a-9ef3-d65496e11b6a" /><img width="1380" height="920" alt="image" src="https://github.com/user-attachments/assets/13cb5aa0-27d1-4981-a440-42c5b9b093e5" />
 ---
 
 ## Tải về phiên bản mới nhất
@@ -95,3 +96,5 @@ Bảng dưới đây ghi lại toàn bộ các lỗi kỹ thuật cốt lõi đ�
 * Phần mềm được phát hành miễn phí (**Freeware**) phục vụ mục đích nghiên cứu, kiểm tra an toàn thông tin cá nhân và OSINT hợp pháp.
 * Không được phép thương mại hóa, bán lại hoặc chỉnh sửa xóa bỏ thông tin tác giả `@Kỹ sư Méo`.
 ```[cite: 2]
+
+
