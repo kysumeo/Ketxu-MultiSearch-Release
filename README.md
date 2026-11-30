@@ -96,9 +96,10 @@ Bảng dưới đây ghi lại toàn bộ các lỗi kỹ thuật cốt lõi đ�
 
 ## 6. Bản quyền (License)
 
-**Copyright © 2026 `@Kỹ sư Méo`. All Rights Reserved.**
+Dự án được phát hành theo giấy phép **[Non-Commercial Source-Available License](LICENSE)** — Copyright © 2026 **`@Kỹ sư Méo`**.
 
-* Phần mềm được phát hành miễn phí (**Freeware**) phục vụ mục đích nghiên cứu, kiểm tra an toàn thông tin cá nhân và OSINT hợp pháp.
+* **Được phép:** Tải về sử dụng miễn phí, đọc mã nguồn, học tập và tùy biến cho mục đích cá nhân / nghiên cứu phi thương mại.
+* **Nghiêm cấm:** Thương mại hóa, mua bán lại dưới mọi hình thức, hoặc xóa/ẩn/sửa đổi thông tin tác giả **`@Kỹ sư Méo`** trên giao diện (UI) và tài liệu của phần mềm.
 * Không được phép thương mại hóa, bán lại hoặc chỉnh sửa xóa bỏ thông tin tác giả `@Kỹ sư Méo`.
 ```[cite: 2]
 
