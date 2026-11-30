@@ -1,0 +1,588 @@
+﻿<Window x:Class="KetxuMultiSearch.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ketxu's Tools - Kiểm tra lộ CCCD và Multi-Search Engine"
+        Icon="pack://application:,,,/app.ico"
+        Height="920" Width="1380" MinWidth="1100" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="CanResize"
+        Background="#0f172a" Foreground="#e2e8f0"
+        FontFamily="Segoe UI" FontSize="12">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="38" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Bảng màu Dark Slate -->
+        <SolidColorBrush x:Key="BgMain" Color="#0f172a"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1e293b"/>
+        <SolidColorBrush x:Key="BgInput" Color="#111827"/>
+        <SolidColorBrush x:Key="FgText" Color="#e2e8f0"/>
+        <SolidColorBrush x:Key="FgMuted" Color="#94a3b8"/>
+        <SolidColorBrush x:Key="Accent" Color="#38bdf8"/>
+        <SolidColorBrush x:Key="BorderCol" Color="#334155"/>
+
+        <!-- Ô nhập tự đổi nền/viền xanh khi có dữ liệu -->
+        <Style x:Key="ActiveInputTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Background" Value="#0b3b2e"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="CaretBrush" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#10b981"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Background" Value="{StaticResource BgInput}"/>
+                    <Setter Property="Foreground" Value="#f8fafc"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="FontWeight" Value="Normal"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        
+        <!-- Nút điều khiển trên thanh tiêu đề -->
+        <Style x:Key="TitleBarBtn" TargetType="Button">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#e2e8f0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#334155"/>
+                                <Setter Property="Foreground" Value="#ffffff"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TitleBarCloseBtn" TargetType="Button" BasedOn="{StaticResource TitleBarBtn}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#dc2626"/>
+                                <Setter Property="Foreground" Value="#ffffff"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,3"/>
+            <Setter Property="HeaderTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Foreground="#38bdf8" FontWeight="Bold" FontSize="12"/>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="#f8fafc"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="#f8fafc"/>
+            <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="5,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource FgText}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="ExactChk" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Foreground" Value="#fde68a"/>
+        </Style>
+
+        <Style x:Key="LangChk" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Foreground" Value="#6ee7b7"/>
+        </Style>
+
+        <Style x:Key="BaseBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#334155"/>
+                                <Setter Property="Foreground" Value="#64748b"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Nút Bắt đầu quét nổi bật (Đỏ tươi, to, chữ rõ) -->
+        <Style x:Key="ScanHeroBtn" TargetType="Button" BasedOn="{StaticResource BaseBtn}">
+            <Setter Property="Background" Value="#dc2626"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Padding" Value="18,7"/>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button" BasedOn="{StaticResource BaseBtn}">
+            <Setter Property="Background" Value="#2563eb"/>
+        </Style>
+        <Style x:Key="SaveBtn" TargetType="Button" BasedOn="{StaticResource BaseBtn}">
+            <Setter Property="Background" Value="#0f766e"/>
+        </Style>
+        <Style x:Key="DangerBtn" TargetType="Button" BasedOn="{StaticResource BaseBtn}">
+            <Setter Property="Background" Value="#475569"/>
+        </Style>
+        <Style x:Key="LinkBtn" TargetType="Button" BasedOn="{StaticResource BaseBtn}">
+            <Setter Property="Background" Value="#334155"/>
+            <Setter Property="Foreground" Value="#38bdf8"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="FontSize" Value="11"/>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="{StaticResource BgMain}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="Foreground" Value="{StaticResource FgMuted}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="16,7"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" Margin="0,0,4,0" CornerRadius="4,4,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#2563eb"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition Property="IsSelected" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="bd" Property="Background" Value="#334155"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="{StaticResource FgText}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="RowBackground" Value="#111827"/>
+            <Setter Property="AlternatingRowBackground" Value="#151e32"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#1e293b"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="RowHeight" Value="26"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderCol}"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#1d4ed8"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="#334155" BorderThickness="1">
+        <DockPanel>
+            <!-- THANH TIÊU ĐỀ CUSTOM TRÙNG MÀU FORM -->
+            <Border DockPanel.Dock="Top" Height="38" Background="#0f172a" BorderBrush="#1e293b" BorderThickness="0,0,0,1">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button Content="—" Style="{StaticResource TitleBarBtn}" Click="BtnMin_Click" ToolTip="Thu nhỏ"/>
+                        <Button x:Name="BtnMaxRestore" Content="☐" Style="{StaticResource TitleBarBtn}" Click="BtnMax_Click" ToolTip="Phóng to / Khôi phục"/>
+                        <Button Content="✕" Style="{StaticResource TitleBarCloseBtn}" Click="BtnClose_Click" ToolTip="Đóng"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                        <Image Source="pack://application:,,,/app.ico" Width="20" Height="20" Margin="0,0,9,0"/>
+                        <TextBlock Text="Ketxu's Tools - Kiểm tra lộ CCCD và Multi-Search Engine v10"
+                                   Foreground="#FFFFFF" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- NỘI DUNG CHÍNH -->
+            <DockPanel Margin="10,4,10,6">
+                <!-- CHÂN FORM -->
+                <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                    <TextBlock Text="@Kỹ sư Méo" DockPanel.Dock="Right" Foreground="#38bdf8" FontWeight="Bold" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtRam" Text="RAM trống: ..." DockPanel.Dock="Right" Foreground="#94a3b8" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtStatus" Text="Sẵn sàng. Kéo thanh ngăn giữa Bảng kết quả và Nhật ký để phóng to/thu nhỏ tùy ý." Foreground="#94a3b8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+
+                <!-- PHẦN 1: THÔNG TIN DÙNG CHUNG -->
+                <GroupBox DockPanel.Dock="Top" Header="1. Thông tin / Từ khóa tìm kiếm dùng chung (SĐT tự sinh +84/84 — CCCD che 3 đầu/cuối — 'Tìm chính xác' = bọc &quot;...&quot;)">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="155"/>
+                            <ColumnDefinition Width="115"/>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Hàng 0 -->
+                        <TextBlock Text="Số CCCD:" VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" Margin="4,2"/>
+                        <TextBox x:Name="TxtCccd" Style="{StaticResource ActiveInputTextBox}" Grid.Row="0" Grid.Column="1" Margin="4,2" GotFocus="TxtCccd_GotFocus" LostFocus="TxtCccd_LostFocus"/>
+                        <CheckBox x:Name="ChkExactCccd" Content="Tìm chính xác (&quot;...&quot;)" Style="{StaticResource ExactChk}" IsChecked="True" Grid.Row="0" Grid.Column="2" Margin="6,2"/>
+
+                        <TextBlock Text="Số điện thoại:" VerticalAlignment="Center" Grid.Row="0" Grid.Column="3" Margin="4,2"/>
+                        <TextBox x:Name="TxtPhone" Style="{StaticResource ActiveInputTextBox}" Grid.Row="0" Grid.Column="4" Margin="4,2"/>
+                        <CheckBox x:Name="ChkExactPhone" Content="Tìm chính xác (&quot;...&quot;)" Style="{StaticResource ExactChk}" IsChecked="True" Grid.Row="0" Grid.Column="5" Margin="6,2"/>
+
+                        <!-- Hàng 1 -->
+                        <TextBlock Text="Họ và Tên:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="4,2"/>
+                        <TextBox x:Name="TxtName" Style="{StaticResource ActiveInputTextBox}" Grid.Row="1" Grid.Column="1" Margin="4,2"/>
+                        <CheckBox x:Name="ChkExactName" Content="Tìm chính xác (&quot;...&quot;)" Style="{StaticResource ExactChk}" IsChecked="True" Grid.Row="1" Grid.Column="2" Margin="6,2"/>
+
+                        <TextBlock Text="Email:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="3" Margin="4,2"/>
+                        <TextBox x:Name="TxtEmail" Style="{StaticResource ActiveInputTextBox}" Grid.Row="1" Grid.Column="4" Margin="4,2"/>
+                        <CheckBox x:Name="ChkExactEmail" Content="Tìm chính xác (&quot;...&quot;)" Style="{StaticResource ExactChk}" IsChecked="True" Grid.Row="1" Grid.Column="5" Margin="6,2"/>
+
+                        <!-- Hàng 2 -->
+                        <TextBlock Text="Từ khóa bất kỳ:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="4,2"/>
+                        <TextBox x:Name="TxtCustom" Style="{StaticResource ActiveInputTextBox}" Grid.Row="2" Grid.Column="1" Margin="4,2"/>
+                        <CheckBox x:Name="ChkExactCustom" Content="Tìm chính xác (&quot;...&quot;)" Style="{StaticResource ExactChk}" IsChecked="False" Grid.Row="2" Grid.Column="2" Margin="6,2"/>
+
+
+
+
+                        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="3" VerticalAlignment="Center" Margin="4,2">
+                            <CheckBox x:Name="ChkMultilang" Content="Đa ngôn ngữ (Dịch theo Engine)" Style="{StaticResource LangChk}" Margin="0,0,10,0"/>
+                            <TextBlock Text="Gemini Key:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <PasswordBox x:Name="PwdGemini" Width="150" Margin="0,0,5,0"/>
+                            <Button Content="Lấy Key" Style="{StaticResource LinkBtn}" Click="BtnGetGeminiKey_Click" Margin="0,0,6,0"/>
+                            <TextBlock Text="(Trống = GG Translate Free)" Foreground="#94a3b8" FontStyle="Italic" FontSize="11" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!-- PHẦN 2: DORKS -->
+                <GroupBox DockPanel.Dock="Top" Header="2. Phạm vi Dorks chuyên sâu (Áp dụng cho Google / Bing / DuckDuckGo / Brave / Yandex)">
+                    <DockPanel>
+                        <TextBlock Text="Mẹo: Tích ít Dork khi quét tự động để tránh bị chặn IP" DockPanel.Dock="Right" Foreground="#94a3b8" FontStyle="Italic" FontSize="11" VerticalAlignment="Center"/>
+                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="ChkDorkBasic" Content="Tìm trực tiếp" IsChecked="True" Margin="6,2"/>
+                            <CheckBox x:Name="ChkDorkFiles" Content="PDF / Excel / Word" IsChecked="True" Margin="10,2"/>
+                            <CheckBox x:Name="ChkDorkGdocs" Content="GG Drive / Docs / Sheets" Margin="10,2"/>
+                            <CheckBox x:Name="ChkDorkVndocs" Content="Kho tài liệu (Scribd/123doc)" Margin="10,2"/>
+                            <CheckBox x:Name="ChkDorkSocial" Content="FB &amp; Telegram (t.me/s)" Margin="10,2"/>
+                            <CheckBox x:Name="ChkDorkPaste" Content="Pastebin / Notion / Trello" Margin="10,2"/>
+                        </WrapPanel>
+                    </DockPanel>
+                </GroupBox>
+
+                <!-- 2 TAB CHÍNH -->
+                <TabControl x:Name="MainTabs" Margin="0,4,0,0">
+                    <!-- ==================== TAB 1: QUÉT TỰ ĐỘNG ==================== -->
+                    <TabItem Header="  Tab 1: Quét Tự Động (Đổ kết quả về App)  ">
+                        <DockPanel Margin="4">
+                            <!-- Nguồn quét tự động -->
+                            <GroupBox DockPanel.Dock="Top" Header="Nguồn quét tự động (API Key lưu mã hóa Windows DPAPI tại osint_keys.enc)">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="165"/>
+                                        <ColumnDefinition Width="220"/>
+                                        <ColumnDefinition Width="105"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Google Serper -->
+                                    <CheckBox x:Name="ChkUseGoogle" Content="Google (Serper.dev)" Grid.Row="0" Grid.Column="0" Margin="4,2" Click="ChkApiEngine_Click"/>
+                                    <PasswordBox x:Name="PwdSerper" Grid.Row="0" Grid.Column="1" Margin="4,2" PasswordChanged="PwdApi_PasswordChanged"/>
+                                    <Button Content="Lấy Key Free" Style="{StaticResource LinkBtn}" Grid.Row="0" Grid.Column="2" Margin="4,2" Tag="https://serper.dev/" Click="BtnOpenUrlTag_Click"/>
+                                    <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="3" VerticalAlignment="Center" Margin="6,0">
+                                        <TextBlock Text="Max trang:" Foreground="#e2e8f0" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBox x:Name="TxtSerperMaxPages" Text="3" Width="36" HorizontalContentAlignment="Center" Margin="0,0,6,0" ToolTip="Số trang tối đa mỗi truy vấn (1–10)"/>
+                                        <TextBlock Text="(1–10 | Từ 2 trang: tốn 1 credit/trang/truy vấn)" Foreground="#94a3b8" FontStyle="Italic" FontSize="11" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    
+                                    <!-- Yandex SerpApi -->
+                                    <CheckBox x:Name="ChkUseYandex" Content="Yandex (SerpApi)" Grid.Row="1" Grid.Column="0" Margin="4,2" Click="ChkApiEngine_Click"/>
+                                    <PasswordBox x:Name="PwdSerpApi" Grid.Row="1" Grid.Column="1" Margin="4,2" PasswordChanged="PwdApi_PasswordChanged"/>
+                                    <Button Content="Lấy Key Free" Style="{StaticResource LinkBtn}" Grid.Row="1" Grid.Column="2" Margin="4,2" Tag="https://serpapi.com/users/sign_up" Click="BtnOpenUrlTag_Click"/>
+                                    <TextBlock Text="SerpApi Key (quét Yandex vượt Captcha — hiệu quả với PDF/VN)" Foreground="#94a3b8" FontStyle="Italic" FontSize="11" VerticalAlignment="Center" Grid.Row="1" Grid.Column="3" Margin="6,0"/>
+
+                                    <!-- GitHub Token -->
+                                    <CheckBox x:Name="ChkUseGitHub" Content="GitHub Code (Token)" Grid.Row="2" Grid.Column="0" Margin="4,2" Click="ChkApiEngine_Click"/>
+                                    <PasswordBox x:Name="PwdGitHub" Grid.Row="2" Grid.Column="1" Margin="4,2" PasswordChanged="PwdApi_PasswordChanged"/>
+                                    <Button Content="Lấy Token Free" Style="{StaticResource LinkBtn}" Grid.Row="2" Grid.Column="2" Margin="4,2" Tag="https://github.com/settings/tokens" Click="BtnOpenUrlTag_Click"/>
+                                    <TextBlock Text="Quét file dữ liệu (CSV/SQL/JSON) trên kho code công khai" Foreground="#94a3b8" FontStyle="Italic" FontSize="11" VerticalAlignment="Center" Grid.Row="2" Grid.Column="3" Margin="6,0"/>
+
+                                    <!-- Nút lưu/xóa key (tự giãn vừa khít chữ) -->
+                                    <StackPanel Grid.Row="0" Grid.RowSpan="3" Grid.Column="4" VerticalAlignment="Center" Margin="8,0,2,0">
+                                        <Button Content="Lưu toàn bộ Key (Mã hóa)" Style="{StaticResource SaveBtn}" Click="BtnSaveKeys_Click" Margin="0,2"/>
+                                        <Button Content="Xóa Key đã lưu" Style="{StaticResource LinkBtn}" Click="BtnClearKeys_Click" Margin="0,2"/>
+                                    </StackPanel>
+
+                                    <Separator Grid.Row="3" Grid.ColumnSpan="5" Background="#334155" Margin="0,5"/>
+
+                                    <!-- Nguồn Free + Nút chọn hết / bỏ chọn -->
+                                    <DockPanel Grid.Row="4" Grid.ColumnSpan="5">
+                                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                            <Button Content="Chọn hết Engine" Style="{StaticResource LinkBtn}" Click="BtnAutoSelectAll_Click" Margin="4,0"/>
+                                            <Button Content="Bỏ chọn hết" Style="{StaticResource LinkBtn}" Click="BtnAutoDeselectAll_Click" Margin="2,0"/>
+                                        </StackPanel>
+                                        <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="Không cần Key:" FontWeight="Bold" VerticalAlignment="Center" Margin="4,0,8,0"/>
+                                            <CheckBox x:Name="ChkUseBing" Content="Bing VN" IsChecked="True" Margin="6,2"/>
+                                            <CheckBox x:Name="ChkUseBrave" Content="Brave Search" IsChecked="True" Margin="6,2"/>
+                                            <CheckBox x:Name="ChkUseDdg" Content="DuckDuckGo VN" IsChecked="True" Margin="6,2"/>
+                                            <CheckBox x:Name="ChkUseMojeek" Content="Mojeek (Độc lập)" Margin="6,2"/>
+                                            <CheckBox x:Name="ChkUseYahoo" Content="Yahoo VN" Margin="6,2"/>
+                                            <CheckBox x:Name="ChkUseAhmia" Content="Ahmia.fi (Dark Web .onion)" IsChecked="True" Margin="6,2"/>
+                                        </WrapPanel>
+                                    </DockPanel>
+                                </Grid>
+                            </GroupBox>
+
+                            <!-- Thanh điều khiển Tab 1: [Bắt đầu quét (Đỏ, to)] -> [Dừng] -> [Xem lịch sử quét] -->
+                            <DockPanel DockPanel.Dock="Top" Margin="0,5">
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                    <Button x:Name="BtnAutoScan" Content="Bắt đầu quét Tự động" Style="{StaticResource ScanHeroBtn}" Click="BtnAutoScan_Click" Margin="4,0"/>
+                                    <Button x:Name="BtnAutoStop" Content="Dừng" Style="{StaticResource DangerBtn}" Click="BtnAutoStop_Click" IsEnabled="False" Margin="4,0"/>
+                                    <Button Content="Xem lịch sử quét" Style="{StaticResource SaveBtn}" Click="BtnOpenHistory_Click" Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="ChkStrictSnippet" IsChecked="True" Content="Lọc cứng đoạn trích (Chặn web rác 18+ của Bing — vẫn tự giữ file PDF/Word/Excel)" VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <!-- Chú thích rủi ro -->
+                            <Border DockPanel.Dock="Bottom" Background="#1e293b" BorderBrush="#334155" BorderThickness="1" Padding="6,4" Margin="0,4,0,0">
+                                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="Chú thích rủi ro:" Foreground="#94a3b8" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                                    <Border Background="#142624" BorderBrush="#334155" BorderThickness="1" Padding="6,2" Margin="3,0">
+                                        <TextBlock Text="1 - Thấp: Web thường" Foreground="#a7f3d0" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                    <Border Background="#262218" BorderBrush="#334155" BorderThickness="1" Padding="6,2" Margin="3,0">
+                                        <TextBlock Text="2 - Trung bình: Yandex / PDF-Excel / GG Drive / MXH-Tele" Foreground="#fde68a" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                    <Border Background="#2b1f1a" BorderBrush="#334155" BorderThickness="1" Padding="6,2" Margin="3,0">
+                                        <TextBlock Text="3 - Cao: GitHub / Pastebin / Lộ trực tiếp CCCD" Foreground="#fed7aa" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                    <Border Background="#2e1a22" BorderBrush="#334155" BorderThickness="1" Padding="6,2" Margin="3,0">
+                                        <TextBlock Text="4 - Rất cao: Dark Web (.onion) / Lộ nhiều thông tin" Foreground="#fecdd3" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                </WrapPanel>
+                            </Border>
+
+                            <!-- Khung chia dọc: Bảng kết quả + (Chi tiết | Log) -->
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="2.6*"/>
+                                    <RowDefinition Height="6"/>
+                                    <RowDefinition Height="1*"/>
+                                </Grid.RowDefinitions>
+
+                                <DataGrid x:Name="GridAuto" Grid.Row="0" SelectionMode="Single" SelectionChanged="GridAuto_SelectionChanged" MouseDoubleClick="GridAuto_MouseDoubleClick">
+                                    <DataGrid.RowStyle>
+                                        <Style TargetType="DataGridRow">
+                                            <Setter Property="Background" Value="#111827"/>
+                                            <Setter Property="Foreground" Value="#e2e8f0"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding RiskTag}" Value="risk_low">
+                                                    <Setter Property="Background" Value="#142624"/>
+                                                    <Setter Property="Foreground" Value="#a7f3d0"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding RiskTag}" Value="risk_med">
+                                                    <Setter Property="Background" Value="#262218"/>
+                                                    <Setter Property="Foreground" Value="#fde68a"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding RiskTag}" Value="risk_high">
+                                                    <Setter Property="Background" Value="#2b1f1a"/>
+                                                    <Setter Property="Foreground" Value="#fed7aa"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding RiskTag}" Value="risk_crit">
+                                                    <Setter Property="Background" Value="#2e1a22"/>
+                                                    <Setter Property="Foreground" Value="#fecdd3"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </DataGrid.RowStyle>
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="STT" Binding="{Binding Stt}" Width="48"/>
+                                        <DataGridTextColumn Header="Mức độ" Binding="{Binding RiskLabel}" SortMemberPath="RiskLevel" Width="110"/>
+                                        <DataGridTextColumn Header="Nguồn" Binding="{Binding Nguon}" Width="110"/>
+                                        <DataGridTextColumn Header="Nhóm / Tổ hợp" Binding="{Binding Loai}" Width="180"/>
+                                        <DataGridTextColumn Header="Tiêu đề trang" Binding="{Binding TieuDe}" Width="260"/>
+                                        <DataGridTextColumn Header="Đoạn trích chứa thông tin" Binding="{Binding MoTa}" Width="*"/>
+                                        <DataGridTextColumn Header="Đường dẫn (Nhấp đúp để mở)" Binding="{Binding UrlDisplay}" Width="250"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <GridSplitter Grid.Row="1" Height="6" HorizontalAlignment="Stretch" Background="#334155" ShowsPreview="True"/>
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="6"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <GroupBox Grid.Column="0" Header="Chi tiết đoạn trích (Tự động bôi đỏ từ khóa — CCCD che 3 đầu/cuối)" Margin="0">
+                                        <RichTextBox x:Name="RtbPreview" IsReadOnly="True" Background="#111827" Foreground="#e2e8f0" BorderThickness="0" VerticalScrollBarVisibility="Auto" FontSize="13"/>
+                                    </GroupBox>
+
+                                    <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="#334155" ShowsPreview="True"/>
+
+                                    <GroupBox Grid.Column="2" Header="Nhật ký chẩn đoán Engine (Kéo thanh chia ngang/dọc để phóng to)" Margin="0">
+                                        <RichTextBox x:Name="RtbLog" IsReadOnly="True" Background="#111827" Foreground="#94a3b8" BorderThickness="0" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11"/>
+                                    </GroupBox>
+                                </Grid>
+                            </Grid>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ==================== TAB 2: SINH LINK THỦ CÔNG ==================== -->
+                    <TabItem x:Name="TabManual" Header="  Tab 2: Sinh Link Thủ Công (40 Engine Toàn Cầu + Đa Ngôn Ngữ)  ">
+                        <DockPanel Margin="4">
+                            <GroupBox DockPanel.Dock="Top" Header="Chọn Search Engine toàn cầu để sinh đường dẫn (Không cần API Key — Không giới hạn Captcha)">
+                                <StackPanel x:Name="ManualGroupsPanel"/>
+                            </GroupBox>
+
+                            <DockPanel DockPanel.Dock="Top" Margin="0,4">
+                                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                    <Button x:Name="BtnManualSelectAll" Content="Chọn hết 40 Engine" Style="{StaticResource LinkBtn}" Click="BtnManualSelectAll_Click" Margin="3,0"/>
+                                    <Button Content="Bỏ chọn hết" Style="{StaticResource LinkBtn}" Click="BtnManualDeselectAll_Click" Margin="3,0"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="BtnManualGen" Content="Sinh danh sách URL" Style="{StaticResource PrimaryBtn}" Click="BtnManualGen_Click" Margin="0,0,6,0"/>
+                                    <Button Content="Truy cập các link đã chọn" Style="{StaticResource SaveBtn}" Click="BtnManualOpenSelected_Click" Margin="0,0,4,0"/>
+                                    <Button Content="Truy cập TẤT CẢ" Style="{StaticResource LinkBtn}" Click="BtnManualOpenAll_Click" Margin="0,0,4,0"/>
+                                    <Button x:Name="BtnManualStopOpen" Content="Dừng mở tab" Style="{StaticResource DangerBtn}" Click="BtnManualStopOpen_Click" IsEnabled="False" Margin="0,0,10,0"/>
+                                    <CheckBox x:Name="ChkIncognito" Content="Mở cửa sổ Ẩn danh" IsChecked="True" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Delay cùng Engine (giây):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                    <TextBox x:Name="TxtDelay" Text="2.0" Width="46" HorizontalContentAlignment="Center"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid x:Name="GridManual" SelectionMode="Extended" MouseDoubleClick="GridManual_MouseDoubleClick">
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="#111827"/>
+                                        <Setter Property="Foreground" Value="#e2e8f0"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding RowTag}" Value="translated">
+                                                <Setter Property="Background" Value="#142624"/>
+                                                <Setter Property="Foreground" Value="#a7f3d0"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding RowTag}" Value="osint">
+                                                <Setter Property="Background" Value="#24192d"/>
+                                                <Setter Property="Foreground" Value="#f5d0fe"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Truy cập các link đã chọn" Click="BtnManualOpenSelected_Click"/>
+                                        <MenuItem Header="Truy cập TẤT CẢ link trong bảng" Click="BtnManualOpenAll_Click"/>
+                                        <Separator/>
+                                        <MenuItem Header="Copy đường dẫn thật đã chọn" Click="MenuCopyManualUrls_Click"/>
+                                        <MenuItem Header="Xóa các dòng đã chọn" Click="MenuDeleteManualRows_Click"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="STT" Binding="{Binding Stt}" Width="48"/>
+                                    <DataGridTextColumn Header="Nhóm" Binding="{Binding Nhom}" Width="105"/>
+                                    <DataGridTextColumn Header="Engine" Binding="{Binding Engine}" Width="130"/>
+                                    <DataGridTextColumn Header="Ngôn ngữ" Binding="{Binding LangBadge}" Width="75"/>
+                                    <DataGridTextColumn Header="Tổ hợp truy vấn" Binding="{Binding Loai}" Width="175"/>
+                                    <DataGridTextColumn Header="Cú pháp tìm kiếm thực tế" Binding="{Binding CuPhap}" Width="350"/>
+                                    <DataGridTextColumn Header="Đường dẫn đã sinh (Nhấp đúp / Chuột phải)" Binding="{Binding UrlDisplay}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </TabItem>
+                </TabControl>
+            </DockPanel>
+        </DockPanel>
+    </Border>
+</Window>
